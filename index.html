@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBT ASAS Matematika Tingkat Lanjut Kelas XI - SMAIT Al Ishlah Gorontalo</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Konfigurasi & CDN MathJax v3 untuk Rendering Notasi Matematika -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Mencegah seleksi teks berlebihan saat ujian berlangsung */
+    .exam-protected {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    input, textarea, select {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+    /* Penyesuaian tampilan MathJax agar selaras dengan ukuran font teks */
+    mjx-container {
+      font-size: 104% !important;
+      display: inline-grid !important;
+      vertical-align: middle;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- =====================================================================
+       OVERLAY LOADING GLOBAL
+  ====================================================================== -->
+  <div id="global-loader" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity duration-200">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 text-center border border-slate-100">
+      <div class="w-12 h-12 border-4 border-brand-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+      <h3 id="loader-title" class="text-base font-bold text-slate-800">Memuat Data Ujian...</h3>
+      <p id="loader-subtitle" class="text-xs text-slate-500 mt-1">Menghubungkan ke server SMAIT Al Ishlah Gorontalo</p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL DIALOG KUSTOM (Pengganti alert() dan confirm())
+  ====================================================================== -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-100 transform transition-all">
+      <div class="p-6">
+        <div class="flex items-start gap-4">
+          <div id="modal-icon-wrapper" class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0"></div>
+          <div class="flex-1">
+            <h3 id="modal-title" class="text-lg font-bold text-slate-900">Konfirmasi</h3>
+            <p id="modal-message" class="text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
+            <div id="modal-extra" class="mt-3 hidden"></div>
+          </div>
+        </div>
+      </div>
+      <div id="modal-actions" class="bg-slate-50 px-6 py-4 flex items-center justify-end gap-3 border-t border-slate-100"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       VIEW 1: HALAMAN LOGIN SISWA
+  ====================================================================== -->
+  <main id="view-login" class="flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-lg bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-slate-100 overflow-hidden">
+      <!-- Header Identitas Sekolah -->
+      <div class="bg-gradient-to-br from-brand-800 via-brand-700 to-emerald-600 px-6 py-8 text-white text-center relative overflow-hidden">
+        <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-white/10 blur-xl"></div>
+        <div class="absolute -left-10 -bottom-10 w-32 h-32 rounded-full bg-emerald-300/10 blur-lg"></div>
+
+        <div class="relative z-10 flex flex-col items-center">
+          <div class="w-20 h-20 rounded-2xl bg-white p-2 shadow-lg mb-4 flex items-center justify-center">
+            <img
+              src="https://iili.io/Ce8iqts.png"
+              alt="Logo SMAIT Al Ishlah Gorontalo"
+              class="w-full h-full object-contain"
+              onerror="this.onerror=null; this.src='https://placehold.co/120x120/047857/ffffff?text=AL+ISHLAH';"
+            />
+          </div>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-emerald-50 backdrop-blur-sm mb-2">
+            ASAS GANJIL TAHUN PELAJARAN 2026/2027
+          </span>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+            SMA Islam Terpadu Al Ishlah Gorontalo
+          </h1>
+          <p class="text-xs sm:text-sm text-emerald-100 mt-1">
+            Sistem Asesmen Berbasis Komputer (CBT) • Kelas XI / Fase F+
+          </p>
+        </div>
+      </div>
+
+      <!-- Form Login -->
+      <div class="p-6 sm:p-8 space-y-5">
+        <!-- Status Koneksi Server -->
+        <div id="server-status-badge" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <div class="flex items-center gap-2">
+            <span id="status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+            <span id="status-text" class="font-medium text-slate-600">Memeriksa koneksi database...</span>
+          </div>
+          <button type="button" onclick="fetchInitialData()" class="text-brand-700 hover:text-brand-800 font-semibold underline">
+            Muat Ulang
+          </button>
+        </div>
+
+        <!-- Pilih Nama Siswa (Searchable Dropdown) -->
+        <div class="relative" id="student-dropdown-container">
+          <label for="student-search-input" class="block text-sm font-semibold text-slate-700 mb-1.5">
+            Nama Lengkap Peserta Ujian (Kelas XI)
+          </label>
+          <div class="relative">
+            <input
+              type="text"
+              id="student-search-input"
+              autocomplete="off"
+              placeholder="Ketik atau pilih nama Anda..."
+              class="w-full pl-10 pr-10 py-3 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition"
+            />
+            <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <button type="button" id="clear-student-btn" class="hidden absolute right-3 top-3 text-slate-400 hover:text-slate-600 p-0.5" title="Hapus pilihan">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <ul
+            id="student-dropdown-list"
+            class="hidden absolute z-30 mt-1.5 w-full max-h-56 overflow-y-auto bg-white rounded-xl shadow-xl border border-slate-200 divide-y divide-slate-100 text-sm"
+          ></ul>
+        </div>
+
+        <!-- Pilih Mata Pelajaran -->
+        <div>
+          <label for="subject-select" class="block text-sm font-semibold text-slate-700 mb-1.5">
+            Mata Pelajaran
+          </label>
+          <div class="relative">
+            <select
+              id="subject-select"
+              class="w-full appearance-none pl-4 pr-10 py-3 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition"
+            >
+              <option value="Matematika Tingkat Lanjut" selected>Matematika Tingkat Lanjut</option>
+            </select>
+            <svg class="w-5 h-5 text-slate-400 absolute right-3.5 top-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Informasi Ujian Ringkas -->
+        <div class="grid grid-cols-3 gap-2.5 pt-1">
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80 text-center">
+            <p class="text-[11px] text-slate-500 font-medium">Kelas / Fase</p>
+            <p class="text-xs sm:text-sm font-bold text-slate-800 mt-0.5">XI / Fase F+</p>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80 text-center">
+            <p class="text-[11px] text-slate-500 font-medium">Jumlah Soal</p>
+            <p id="login-total-soal" class="text-xs sm:text-sm font-bold text-slate-800 mt-0.5">25 Butir</p>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80 text-center">
+            <p class="text-[11px] text-slate-500 font-medium">Alokasi Waktu</p>
+            <p class="text-xs sm:text-sm font-bold text-brand-700 mt-0.5">60 Menit</p>
+          </div>
+        </div>
+
+        <!-- Tata Tertib Singkat -->
+        <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-900 space-y-1">
+          <p class="font-bold flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+            Perhatian Sebelum Memulai:
+          </p>
+          <ul class="list-disc list-inside text-amber-800 space-y-0.5 pl-1">
+            <li>Awali dengan berdoa dan kerjakan secara mandiri dengan jujur (amanah).</li>
+            <li>Dilarang berpindah tab atau membuka aplikasi lain selama ujian (tercatat otomatis).</li>
+            <li>Ujian hanya dapat dikerjakan <strong>1 kali</strong> untuk mata pelajaran ini.</li>
+          </ul>
+        </div>
+
+        <!-- Tombol Mulai Ujian -->
+        <button
+          type="button"
+          id="btn-start-exam"
+          class="w-full py-3.5 px-6 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-lg shadow-brand-600/25 transition flex items-center justify-center gap-2"
+        >
+          <span>Mulai Ujian Sekarang</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       VIEW 2: HALAMAN PENGERJAAN UJIAN (CBT INTERFACE)
+  ====================================================================== -->
+  <div id="view-exam" class="hidden flex-1 flex flex-col exam-protected">
+    <!-- Top Sticky Header -->
+    <header class="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-18 flex items-center justify-between gap-3">
+        <!-- Logo & Identitas Mapel -->
+        <div class="flex items-center gap-3 min-w-0">
+          <img
+            src="https://iili.io/Ce8iqts.png"
+            alt="Logo"
+            class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg object-contain border border-slate-100 bg-white p-0.5 shrink-0"
+            onerror="this.onerror=null; this.src='https://placehold.co/80x80/047857/ffffff?text=AI';"
+          />
+          <div class="min-w-0">
+            <h2 id="exam-header-subject" class="text-sm sm:text-base font-bold text-slate-900 truncate">
+              Matematika Tingkat Lanjut (Kelas XI)
+            </h2>
+            <p class="text-[11px] sm:text-xs text-slate-500 truncate">
+              <span id="exam-header-student" class="font-semibold text-brand-700">Nama Siswa</span> • SMAIT Al Ishlah Gorontalo
+            </p>
+          </div>
+        </div>
+
+        <!-- Timer & Tombol Daftar Soal (Mobile) -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div id="violation-badge" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold" title="Jumlah pelanggaran keluar tab">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z" />
+            </svg>
+            <span id="violation-count-text">0x</span>
+          </div>
+
+          <div id="timer-box" class="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl bg-slate-900 text-white font-mono text-sm sm:text-base font-bold shadow-sm">
+            <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="timer-display">60:00</span>
+          </div>
+
+          <button
+            type="button"
+            id="btn-toggle-nav-mobile"
+            class="lg:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs flex items-center gap-1.5"
+            aria-label="Navigasi Nomor Soal"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+            </svg>
+            <span class="hidden sm:inline">Nomor Soal</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Konten Utama Ujian -->
+    <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Kolom Kiri: Area Soal -->
+      <section class="lg:col-span-8 bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden flex flex-col">
+        <div class="px-5 sm:px-7 py-4 bg-slate-50/80 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="px-3.5 py-1.5 rounded-xl bg-brand-600 text-white font-bold text-sm">
+              Soal No. <span id="q-current-number">1</span>
+            </span>
+            <span id="q-type-badge" class="px-3 py-1 rounded-lg bg-slate-200/80 text-slate-700 text-xs font-semibold">
+              Pilihan Ganda
+            </span>
+          </div>
+
+          <div class="text-xs text-slate-500 font-medium">
+            Dari <span id="q-total-number" class="font-bold text-slate-700">25</span> soal
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-7 space-y-6 flex-1">
+          <div id="q-stem" class="text-slate-800 text-base sm:text-[17px] leading-relaxed font-medium space-y-3"></div>
+          <div id="q-answer-area" class="space-y-3 pt-1"></div>
+        </div>
+
+        <div class="px-5 sm:px-7 py-4 bg-slate-50 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            id="btn-prev-q"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-semibold text-sm flex items-center gap-1.5 transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>Sebelumnya</span>
+          </button>
+
+          <label class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-amber-100/80 hover:bg-amber-200/80 border border-amber-300 text-amber-900 font-semibold text-sm cursor-pointer transition select-none">
+            <input type="checkbox" id="chk-ragu" class="w-4 h-4 rounded text-amber-600 focus:ring-amber-500 border-amber-400" />
+            <span>Ragu-ragu</span>
+          </label>
+
+          <button
+            type="button"
+            id="btn-next-q"
+            class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm flex items-center gap-1.5 shadow-sm transition"
+          >
+            <span>Selanjutnya</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Kolom Kanan: Panel Navigasi Nomor Soal -->
+      <aside id="nav-sidebar-panel" class="hidden lg:block lg:col-span-4 bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-6 space-y-5 sticky top-24">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-slate-800 text-base">Navigasi Nomor Soal</h3>
+          <button type="button" id="btn-close-nav-mobile" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-700">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-[11px] font-medium text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+          <div class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block shrink-0"></span>
+            <span>Terjawab</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block shrink-0"></span>
+            <span>Ragu-ragu</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-slate-200 inline-block shrink-0"></span>
+            <span>Kosong</span>
+          </div>
+        </div>
+
+        <div id="question-nav-grid" class="grid grid-cols-5 gap-2.5 max-h-72 overflow-y-auto pr-1"></div>
+
+        <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+          <span>Terjawab: <strong id="summary-answered" class="text-emerald-700">0</strong></span>
+          <span>Ragu: <strong id="summary-doubt" class="text-amber-600">0</strong></span>
+          <span>Belum: <strong id="summary-unanswered" class="text-slate-700">0</strong></span>
+        </div>
+
+        <button
+          type="button"
+          id="btn-submit-exam"
+          class="w-full py-3.5 px-5 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-[0.99] text-white font-bold text-sm shadow-lg shadow-rose-600/20 transition flex items-center justify-center gap-2"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Kumpulkan Ujian</span>
+        </button>
+      </aside>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       VIEW 3: HALAMAN BUKTI PENGUMPULAN (TANPA MENAMPILKAN NILAI)
+  ====================================================================== -->
+  <main id="view-receipt" class="hidden flex-1 flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-lg bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden text-center">
+      <div class="bg-gradient-to-br from-brand-700 to-emerald-600 px-6 py-8 text-white">
+        <div class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm mx-auto flex items-center justify-center mb-4">
+          <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h2 class="text-2xl font-extrabold">Ujian Berhasil Dikumpulkan!</h2>
+        <p class="text-sm text-emerald-100 mt-1">
+          Jawaban Anda telah tersimpan dengan aman di server sekolah.
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-5 text-left">
+        <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/80 space-y-3 text-sm">
+          <div class="flex justify-between gap-4 border-b border-slate-200/70 pb-2.5">
+            <span class="text-slate-500">ID Bukti Kirim</span>
+            <span id="receipt-id" class="font-mono font-bold text-slate-800">#ASAS-MTL-0000</span>
+          </div>
+          <div class="flex justify-between gap-4 border-b border-slate-200/70 pb-2.5">
+            <span class="text-slate-500">Nama Peserta</span>
+            <span id="receipt-student" class="font-bold text-slate-800 text-right">-</span>
+          </div>
+          <div class="flex justify-between gap-4 border-b border-slate-200/70 pb-2.5">
+            <span class="text-slate-500">Mata Pelajaran</span>
+            <span id="receipt-subject" class="font-bold text-slate-800 text-right">-</span>
+          </div>
+          <div class="flex justify-between gap-4 border-b border-slate-200/70 pb-2.5">
+            <span class="text-slate-500">Waktu Pengumpulan</span>
+            <span id="receipt-time" class="font-semibold text-slate-800 text-right">-</span>
+          </div>
+          <div class="flex justify-between gap-4">
+            <span class="text-slate-500">Durasi Pengerjaan</span>
+            <span id="receipt-duration" class="font-semibold text-slate-800 text-right">-</span>
+          </div>
+        </div>
+
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 text-xs text-emerald-900 leading-relaxed">
+          <strong>Alhamdulillah, asesmen telah selesai.</strong> Hasil penilaian akan diumumkan oleh guru mata pelajaran sesuai jadwal sekolah. Silakan tutup halaman ini atau kembali ke beranda.
+        </div>
+
+        <button
+          type="button"
+          onclick="returnToLogin()"
+          class="w-full py-3 px-5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-sm transition"
+        >
+          Kembali ke Halaman Awal
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       SCRIPT LOGIKA APLIKASI CBT & BANK SOAL MATEMATIKA TINGKAT LANJUT XI
+  ====================================================================== -->
+  <script>
+    /**
+     * =====================================================================
+     * 1. KONFIGURASI BACKEND GOOGLE APPS SCRIPT (GAS) & IDENTITAS UJIAN
+     * =====================================================================
+     */
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbyCE06ynopw1H9UO292bD0QJlfTinMzvc7VMqghJDce_kyp7P8OB3Xn7DzTladX8PqX/exec";
+
+    const EXAM_CONFIG = {
+      schoolName: "SMA Islam Terpadu Al Ishlah Gorontalo",
+      examTitle: "Asesmen Sumatif Akhir Semester (ASAS) Ganjil 2026/2027",
+      gradePhase: "Kelas XI / Fase F+",
+      defaultSubject: "Matematika Tingkat Lanjut",
+      durationMinutes: 60,
+      storagePrefix: "cbt_alishlah_mtl_xi_2026_"
+    };
+
+    const DAFTAR_SISWA_KELAS_XI = [
+      "A. Aisyah Humaira Nurmuhammad",
+      "Alif Firmansyah Monoarfa",
+      "Fathiyyah Naailah Abdullah",
+      "Lutfiah Nur Magfirah Pakaya",
+      "Muhammad Faiz Dako",
+      "Nida’husniah R. Ma’ruf",
+      "Nurul Istiqomah R. Ali",
+      "Shofiyyah Sholihah Adam",
+      "Zuhairah Diniyyah Atifah Pakudu"
+    ];
+
+    /**
+     * Helper memicu rendering MathJax v3 secara aman pada elemen tertentu
+     */
+    function renderMathJax(elements = null) {
+      if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
+        window.MathJax.typesetClear && window.MathJax.typesetClear(elements || undefined);
+        window.MathJax.typesetPromise(elements || undefined).catch((err) =>
+          console.warn("MathJax typeset warning:", err)
+        );
+      }
+    }
+
+    function formatStimulus(stimulusText, questionText) {
+      return `
+        <div class="p-4 rounded-2xl bg-slate-50 border-l-4 border-brand-600 text-sm sm:text-[15px] text-slate-700 leading-relaxed mb-4">
+          <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-700 mb-1">Stimulus</span>
+          ${stimulusText}
+        </div>
+        <div class="font-semibold text-slate-900">${questionText}</div>
+      `;
+    }
+
+    /**
+     * =====================================================================
+     * 2. BANK SOAL ASAS GANJIL 2026/2027 - MATEMATIKA TINGKAT LANJUT XI (25 SOAL)
+     * =====================================================================
+     * Materi: Polinomial dan Matriks (Dirender dengan LaTeX MathJax)
+     */
+    const BANK_SOAL_MATEMATIKA_LANJUT = [
+      // ==================== BAGIAN A: PILIHAN GANDA (1–15) ====================
+      {
+        id: "MTL-01",
+        type: "pg",
+        question: formatStimulus(
+          "Al-Khawarizmi ($\\pm 780\\text{–}850\\text{ M}$), ilmuwan muslim yang dijuluki bapak aljabar, menulis <em>Al-Jabr wa al-Muqabala</em> dengan penuh ketelitian. Dalam semangat belajar aljabar, perhatikan polinomial $f(x) = 6x^4 - 5x^3 + 2x^2 - x + 8$.",
+          "Derajat, koefisien suku berderajat tertinggi, dan konstanta $f(x)$ berturut-turut adalah …."
+        ),
+        options: [
+          { key: "A", text: "$5$; $6$; $8$" },
+          { key: "B", text: "$4$; $6$; $8$" },
+          { key: "C", text: "$4$; $-5$; $8$" },
+          { key: "D", text: "$4$; $6$; $-1$" },
+          { key: "E", text: "$8$; $6$; $4$" }
+        ],
+        answer: "B"
+      },
+      {
+        id: "MTL-02",
+        type: "pg",
+        question: formatStimulus(
+          "Dua model biaya produksi kemasan UMKM di Gorontalo (dalam ribu rupiah) dinyatakan oleh $f(x) = 2x^3 + 3x^2 - 5x + 1$ dan $g(x) = x^3 - 4x^2 + 2x - 7$.",
+          "Bentuk polinomial $f(x) - 2g(x)$ adalah …."
+        ),
+        options: [
+          { key: "A", text: "$4x^3 - 5x^2 - x - 13$" },
+          { key: "B", text: "$11x^2 - x + 15$" },
+          { key: "C", text: "$11x^2 - 9x - 13$" },
+          { key: "D", text: "$4x^3 + 11x^2 - 9x + 15$" },
+          { key: "E", text: "$11x^2 - 9x + 15$" }
+        ],
+        answer: "E"
+      },
+      {
+        id: "MTL-03",
+        type: "pg",
+        question: formatStimulus(
+          "QS. Al-Baqarah: 261 menggambarkan kebaikan yang berlipat ganda. Dalam pemodelan, sebuah kotak kemasan UMKM berukuran panjang $(x + 1)\\text{ cm}$, lebar $(x + 3)\\text{ cm}$, dan tinggi $(x - 2)\\text{ cm}$.",
+          "Volume kotak dalam bentuk polinomial sederhana adalah …."
+        ),
+        options: [
+          { key: "A", text: "$x^3 + 2x^2 - 5x - 6$" },
+          { key: "B", text: "$x^3 + 2x^2 - 5x + 6$" },
+          { key: "C", text: "$x^3 + 4x^2 - 5x - 6$" },
+          { key: "D", text: "$x^3 + 2x^2 + 5x - 6$" },
+          { key: "E", text: "$x^3 + 4x^2 + 3x - 6$" }
+        ],
+        answer: "A"
+      },
+      {
+        id: "MTL-04",
+        type: "pg",
+        question: formatStimulus(
+          "Volume sebuah kemasan dimodelkan oleh $f(x) = 2x^3 - 5x^2 - 4x + 5$. Polinomial tersebut dibagi dengan $(x - 3)$ menggunakan metode sintetik (Horner).",
+          "Hasil bagi dan sisa pembagian tersebut adalah …."
+        ),
+        options: [
+          { key: "A", text: "Hasil bagi $2x^2 + x - 1$ dan sisa $0$" },
+          { key: "B", text: "Hasil bagi $2x^2 + x - 1$ dan sisa $8$" },
+          { key: "C", text: "Hasil bagi $2x^2 + x - 1$ dan sisa $2$" },
+          { key: "D", text: "Hasil bagi $2x^2 + x + 1$ dan sisa $2$" },
+          { key: "E", text: "Hasil bagi $2x^2 - 11x + 29$ dan sisa $-82$" }
+        ],
+        answer: "C"
+      },
+      {
+        id: "MTL-05",
+        type: "pg",
+        question: formatStimulus(
+          "Islam melarang sikap berlebih-lebihan (QS. Al-A'raf: 31). Seorang pengrajin menghitung sisa bahan agar tidak mubazir. Bahan dimodelkan oleh $f(x) = 4x^3 - 2x^2 + 3x - 5$ dan dibagi dengan $(2x - 1)$.",
+          "Sisa pembagian $f(x)$ oleh $(2x - 1)$ adalah …."
+        ),
+        options: [
+          { key: "A", text: "$-5$" },
+          { key: "B", text: "$-3$" },
+          { key: "C", text: "$0$" },
+          { key: "D", text: "$-\\frac{7}{2}$" },
+          { key: "E", text: "$\\frac{7}{2}$" }
+        ],
+        answer: "D"
+      },
+      {
+        id: "MTL-06",
+        type: "pg",
+        question: formatStimulus(
+          "Rasulullah SAW menyukai pekerjaan yang dilakukan dengan <em>itqan</em> (teliti dan tuntas) (HR. Thabrani). Dengan semangat <em>itqan</em>, seorang siswa memeriksa volume kotak $V(x) = x^3 + ax^2 + bx - 12\\text{ (cm}^3\\text{)}$ yang diketahui memiliki faktor $(x - 2)$ dan $(x + 3)$.",
+          "Faktor linear ketiga dari $V(x)$ adalah …."
+        ),
+        options: [
+          { key: "A", text: "$(x + 2)$" },
+          { key: "B", text: "$(x - 2)$" },
+          { key: "C", text: "$(x - 3)$" },
+          { key: "D", text: "$(x + 4)$" },
+          { key: "E", text: "$(x - 4)$" }
+        ],
+        answer: "A"
+      },
+      {
+        id: "MTL-07",
+        type: "pg",
+        question: formatStimulus(
+          "Dua kelompok donasi menghitung jumlah dana dengan variabel $a$ dan $b$. Diketahui $a + b = 5$ dan $ab = 6$.",
+          "Nilai $a^3 + b^3$ adalah …."
+        ),
+        options: [
+          { key: "A", text: "$13$" },
+          { key: "B", text: "$65$" },
+          { key: "C", text: "$35$" },
+          { key: "D", text: "$95$" },
+          { key: "E", text: "$125$" }
+        ],
+        answer: "C"
+      },
+      {
+        id: "MTL-08",
+        type: "pg",
+        question: formatStimulus(
+          "Pengurus OSIS mencatat infak Jumat (dalam ribu rupiah) tiga kelas selama $4$ pekan.<br/>XI-1: $12, 15, 10, 18$<br/>XI-2: $9, 14, 20, 11$<br/>XI-3: $16, 8, 13, 17$<br/>Data disajikan dalam matriks $A$ dengan baris menyatakan kelas dan kolom menyatakan pekan.",
+          "Ordo matriks $A$ dan nilai elemen $a_{23}$ berturut-turut adalah …."
+        ),
+        options: [
+          { key: "A", text: "$4 \\times 3$ dan $20$" },
+          { key: "B", text: "$3 \\times 4$ dan $14$" },
+          { key: "C", text: "$4 \\times 3$ dan $14$" },
+          { key: "D", text: "$3 \\times 4$ dan $13$" },
+          { key: "E", text: "$3 \\times 4$ dan $20$" }
+        ],
+        answer: "E"
+      },
+      {
+        id: "MTL-09",
+        type: "pg",
+        question: formatStimulus(
+          "Dua panitia yang amanah mencatat data yang sama, sehingga dua matriks harus sama:<br/>$$\\begin{bmatrix} 2x + y & 3 \\\\ 4 & x - y \\end{bmatrix} = \\begin{bmatrix} 7 & 3 \\\\ 4 & 2 \\end{bmatrix}$$",
+          "Nilai $x + 3y$ adalah …."
+        ),
+        options: [
+          { key: "A", text: "$4$" },
+          { key: "B", text: "$6$" },
+          { key: "C", text: "$7$" },
+          { key: "D", text: "$8$" },
+          { key: "E", text: "$10$" }
+        ],
+        answer: "B"
+      },
+      {
+        id: "MTL-10",
+        type: "pg",
+        question: formatStimulus(
+          "Data stok dua gudang koperasi dinyatakan dalam matriks $A = \\begin{bmatrix} 3 & 1 \\\\ -2 & 4 \\end{bmatrix}$ dan $B = \\begin{bmatrix} 1 & 5 \\\\ 0 & -3 \\end{bmatrix}$.",
+          "Hasil dari $2A - B^T$ adalah …."
+        ),
+        options: [
+          { key: "A", text: "$\\begin{bmatrix} 5 & -3 \\\\ -4 & 11 \\end{bmatrix}$" },
+          { key: "B", text: "$\\begin{bmatrix} 7 & 2 \\\\ 1 & 5 \\end{bmatrix}$" },
+          { key: "C", text: "$\\begin{bmatrix} 5 & 2 \\\\ -9 & 5 \\end{bmatrix}$" },
+          { key: "D", text: "$\\begin{bmatrix} 5 & 2 \\\\ -9 & 11 \\end{bmatrix}$" },
+          { key: "E", text: "$\\begin{bmatrix} 2 & 2 \\\\ -9 & 11 \\end{bmatrix}$" }
+        ],
+        answer: "D"
+      },
+      {
+        id: "MTL-11",
+        type: "pg",
+        question: formatStimulus(
+          "Koperasi SMAIT menerapkan kejujuran dalam transaksi (QS. Al-Mutaffifin: 1–3). Penjualan hari Senin: $4$ nasi kuning, $2$ kue, $3$ minuman; hari Selasa: $5$ nasi kuning, $3$ kue, $2$ minuman. Harga (ribu rupiah): nasi kuning $12$, kue $5$, minuman $3$. Penjualan dihitung dengan:<br/>$$\\begin{bmatrix} 4 & 2 & 3 \\\\ 5 & 3 & 2 \\end{bmatrix} \\begin{bmatrix} 12 \\\\ 5 \\\\ 3 \\end{bmatrix}$$",
+          "Total penjualan hari Selasa adalah …."
+        ),
+        options: [
+          { key: "A", text: "$\\text{Rp}81.000,00$" },
+          { key: "B", text: "$\\text{Rp}67.000,00$" },
+          { key: "C", text: "$\\text{Rp}148.000,00$" },
+          { key: "D", text: "$\\text{Rp}100.000,00$" },
+          { key: "E", text: "$\\text{Rp}60.000,00$" }
+        ],
+        answer: "A"
+      },
+      {
+        id: "MTL-12",
+        type: "pg",
+        question: formatStimulus(
+          "Dalam program pengolahan citra, tiga matriks digunakan: $A$ berordo $2 \\times 3$, $B$ berordo $3 \\times 5$, dan $C$ berordo $5 \\times 2$.",
+          "Ordo matriks hasil kali $ABC$ adalah …."
+        ),
+        options: [
+          { key: "A", text: "$3 \\times 3$" },
+          { key: "B", text: "$2 \\times 5$" },
+          { key: "C", text: "$2 \\times 2$" },
+          { key: "D", text: "$5 \\times 5$" },
+          { key: "E", text: "$3 \\times 2$" }
+        ],
+        answer: "C"
+      },
+      {
+        id: "MTL-13",
+        type: "pg",
+        question: formatStimulus(
+          "Di koperasi sekolah, $2$ pensil dan $1$ buku harganya $\\text{Rp}11.000,00$, sedangkan $1$ pensil dan $3$ buku harganya $\\text{Rp}13.000,00$. Misalkan harga pensil $x$ dan buku $y$ (ribu rupiah). Sistem tersebut diselesaikan dengan persamaan matriks:<br/>$$\\begin{bmatrix} 2 & 1 \\\\ 1 & 3 \\end{bmatrix} \\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} 11 \\\\ 13 \\end{bmatrix}$$",
+          "Total harga $4$ pensil dan $2$ buku adalah …."
+        ),
+        options: [
+          { key: "A", text: "$\\text{Rp}12.000,00$" },
+          { key: "B", text: "$\\text{Rp}14.000,00$" },
+          { key: "C", text: "$\\text{Rp}16.000,00$" },
+          { key: "D", text: "$\\text{Rp}20.000,00$" },
+          { key: "E", text: "$\\text{Rp}22.000,00$" }
+        ],
+        answer: "E"
+      },
+      {
+        id: "MTL-14",
+        type: "pg",
+        question: formatStimulus(
+          "Pada sistem enkripsi sederhana, digunakan matriks $A = \\begin{bmatrix} k & 3 \\\\ 4 & k + 1 \\end{bmatrix}$. Agar pesan dapat dipulihkan, $A$ harus memiliki invers, tetapi untuk uji coba diambil nilai $k$ yang membuat $A$ tidak memiliki invers (singular).",
+          "Jumlah semua nilai $k$ yang membuat $A$ singular adalah …."
+        ),
+        options: [
+          { key: "A", text: "$-12$" },
+          { key: "B", text: "$-7$" },
+          { key: "C", text: "$-4$" },
+          { key: "D", text: "$-1$" },
+          { key: "E", text: "$3$" }
+        ],
+        answer: "D"
+      },
+      {
+        id: "MTL-15",
+        type: "pg",
+        question: formatStimulus(
+          "Dalam grafika komputer, titik $A(4, -1)$ dicerminkan terhadap sumbu $X$, kemudian hasilnya diputar $90^\\circ$ berlawanan arah jarum jam dengan pusat $O(0, 0)$.",
+          "Koordinat bayangan akhir titik $A$ adalah …."
+        ),
+        options: [
+          { key: "A", text: "$(1, 4)$" },
+          { key: "B", text: "$(-1, 4)$" },
+          { key: "C", text: "$(4, 1)$" },
+          { key: "D", text: "$(-4, -1)$" },
+          { key: "E", text: "$(1, -4)$" }
+        ],
+        answer: "B"
+      },
+
+      // ==================== BAGIAN B: PILIHAN GANDA KOMPLEKS (16–20) ====================
+      {
+        id: "MTL-16",
+        type: "pgk",
+        question: formatStimulus(
+          "Dalam tadabur QS. Al-Insyirah: 5–6 (bersama kesulitan ada kemudahan), siswa belajar menyederhanakan operasi polinomial yang rumit. Diketahui $p(x) = x^3 + 2x + 1$ dan $q(x) = x^2 - 3$.",
+          "Pilih <strong>3 pernyataan</strong> yang benar!"
+        ),
+        options: [
+          { key: "A", text: "Derajat $p(x) \\cdot q(x)$ adalah $6$" },
+          { key: "B", text: "Derajat $p(x) \\cdot q(x)$ adalah $5$" },
+          { key: "C", text: "Nilai $p(2)$ adalah $13$" },
+          { key: "D", text: "Derajat $p(x) + q(x)$ adalah $3$" },
+          { key: "E", text: "Hasil $p(x) \\cdot q(x)$ setelah disederhanakan terdiri atas $6$ suku" }
+        ],
+        answer: ["B", "C", "D"]
+      },
+      {
+        id: "MTL-17",
+        type: "pgk",
+        question: formatStimulus(
+          "Sebuah model biaya produksi dinyatakan oleh $f(x) = x^3 - 3x^2 - 4x + 12$ (dalam ribu rupiah).",
+          "Pilih <strong>3 pernyataan</strong> yang benar!"
+        ),
+        options: [
+          { key: "A", text: "$(x - 3)$ adalah faktor $f(x)$" },
+          { key: "B", text: "$(x + 3)$ adalah faktor $f(x)$" },
+          { key: "C", text: "Sisa pembagian $f(x)$ oleh $(x - 1)$ adalah $6$" },
+          { key: "D", text: "Sisa pembagian $f(x)$ oleh $(x + 1)$ adalah $10$" },
+          { key: "E", text: "Jumlah akar-akar persamaan $f(x) = 0$ adalah $3$" }
+        ],
+        answer: ["A", "C", "E"]
+      },
+      {
+        id: "MTL-18",
+        type: "pgk",
+        question: formatStimulus(
+          "Polinomial $f(x) = x^4 - 3x^2 + 2x + 1$ dibagi dengan $(x - 1)$ menggunakan skema Horner.",
+          "Pilih <strong>3 pernyataan</strong> yang benar!"
+        ),
+        options: [
+          { key: "A", text: "$(x - 1)$ adalah faktor $f(x)$" },
+          { key: "B", text: "Hasil baginya berderajat $3$" },
+          { key: "C", text: "Sisa pembagiannya adalah $0$" },
+          { key: "D", text: "Sisa pembagiannya adalah $1$" },
+          { key: "E", text: "Hasil baginya adalah $x^3 + x^2 - 2x$" }
+        ],
+        answer: ["B", "D", "E"]
+      },
+      {
+        id: "MTL-19",
+        type: "pgk",
+        question: formatStimulus(
+          "Urutan wudhu tidak boleh dibalik sembarangan; demikian pula urutan perkalian matriks. Diketahui $A = \\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}$ dan $B = \\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}$.",
+          "Pilih <strong>3 pernyataan</strong> yang benar!"
+        ),
+        options: [
+          { key: "A", text: "$AB = \\begin{bmatrix} 2 & 1 \\\\ 4 & 3 \\end{bmatrix}$" },
+          { key: "B", text: "$(AB)^T = B^T A^T$" },
+          { key: "C", text: "$AB = BA$" },
+          { key: "D", text: "$\\det(A) = -2$" },
+          { key: "E", text: "$A$ adalah matriks simetris" }
+        ],
+        answer: ["A", "B", "D"]
+      },
+      {
+        id: "MTL-20",
+        type: "pgk",
+        question: formatStimulus(
+          "Dalam aplikasi animasi, titik $P(2, 3)$ ditransformasikan dengan berbagai cara terhadap titik pusat $O(0, 0)$.",
+          "Pilih <strong>2 pernyataan</strong> yang benar!"
+        ),
+        options: [
+          { key: "A", text: "Refleksi terhadap sumbu $Y$ menghasilkan bayangan $(2, -3)$" },
+          { key: "B", text: "Translasi $T(1, -2)$ menghasilkan bayangan $(3, 1)$" },
+          { key: "C", text: "Rotasi $90^\\circ$ berlawanan arah jarum jam menghasilkan bayangan $(3, -2)$" },
+          { key: "D", text: "Dilatasi $[O, 3]$ menghasilkan bayangan $(6, 9)$" },
+          { key: "E", text: "Rotasi $180^\\circ$ menghasilkan bayangan $(2, -3)$" }
+        ],
+        answer: ["B", "D"]
+      },
+
+      // ==================== BAGIAN C: BENAR / SALAH (21–25) ====================
+      {
+        id: "MTL-21",
+        type: "bs",
+        question: formatStimulus(
+          "Al-Khawarizmi, bapak aljabar, menekankan ketelitian dalam menghitung. Sebuah polinomial $f(x) = 2x^3 - 3x^2 - 3x + 2$ diuji dengan teorema sisa dan teorema faktor.",
+          "Tentukan <strong>Benar</strong> atau <strong>Salah</strong> setiap pernyataan berikut!"
+        ),
+        statements: [
+          "$(x - 2)$ adalah faktor $f(x)$",
+          "Sisa pembagian $f(x)$ oleh $(x - 1)$ adalah $2$",
+          "$(2x - 1)$ adalah faktor $f(x)$"
+        ],
+        answer: ["B", "S", "B"]
+      },
+      {
+        id: "MTL-22",
+        type: "bs",
+        question: formatStimulus(
+          "QS. Ar-Rahman: 9 memerintahkan menegakkan timbangan dengan adil, seperti kesamaan kedua ruas pada identitas polinomial.",
+          "Tentukan <strong>Benar</strong> atau <strong>Salah</strong> setiap pernyataan berikut!"
+        ),
+        statements: [
+          "$a^3 + b^3 = (a + b)(a^2 + ab + b^2)$",
+          "$(a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$",
+          "$x^3 - 27 = (x - 3)(x^2 + 3x + 9)$"
+        ],
+        answer: ["S", "B", "B"]
+      },
+      {
+        id: "MTL-23",
+        type: "bs",
+        question: formatStimulus(
+          "Seorang siswa menyelidiki derajat hasil operasi dua polinomial $f(x)$ dan $g(x)$ yang masing-masing berderajat $4$ untuk bahan pemodelan kemasan UMKM.",
+          "Tentukan <strong>Benar</strong> atau <strong>Salah</strong> setiap pernyataan berikut!"
+        ),
+        statements: [
+          "Polinomial $f(x) \\cdot g(x)$ berderajat $16$",
+          "Polinomial $f(x) + g(x)$ berderajat paling tinggi $4$",
+          "$(x - 1)(x^2 + x + 1) = x^3 + 1$"
+        ],
+        answer: ["S", "B", "S"]
+      },
+      {
+        id: "MTL-24",
+        type: "bs",
+        question: formatStimulus(
+          "Hafalan ayat tiga santri selama dua pekan dicatat dalam matriks $A = \\begin{bmatrix} 5 & 6 \\\\ 7 & 8 \\\\ 4 & 9 \\end{bmatrix}$ dengan baris menyatakan santri dan kolom menyatakan pekan.",
+          "Tentukan <strong>Benar</strong> atau <strong>Salah</strong> setiap pernyataan berikut!"
+        ),
+        statements: [
+          "Ordo matriks $A$ adalah $3 \\times 2$",
+          "Elemen $a_{31}$ bernilai $9$",
+          "Transpose $A^T$ berordo $3 \\times 2$"
+        ],
+        answer: ["B", "S", "S"]
+      },
+      {
+        id: "MTL-25",
+        type: "bs",
+        question: formatStimulus(
+          "QS. Al-Mulk: 3 menyatakan tidak ada ketidakseimbangan pada ciptaan Allah. Dalam matriks, invers \"menyeimbangkan\" $A$ hingga hasil kalinya menjadi matriks identitas. Diketahui $A = \\begin{bmatrix} 3 & 1 \\\\ 5 & 2 \\end{bmatrix}$.",
+          "Tentukan <strong>Benar</strong> atau <strong>Salah</strong> setiap pernyataan berikut!"
+        ),
+        statements: [
+          "$\\det(A) = 1$",
+          "$A^{-1} = \\begin{bmatrix} 2 & -1 \\\\ -5 & 3 \\end{bmatrix}$",
+          "Penyelesaian $AX = \\begin{bmatrix} 1 \\\\ 2 \\end{bmatrix}$ adalah $X = \\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix}$"
+        ],
+        answer: ["B", "B", "S"]
+      }
+    ];
+
+    function getBankSoal() {
+      return BANK_SOAL_MATEMATIKA_LANJUT;
+    }
+
+    /**
+     * =====================================================================
+     * 3. STATE APLIKASI
+     * =====================================================================
+     */
+    let appState = {
+      students: [],
+      subjects: ["Matematika Tingkat Lanjut"],
+      submittedRecords: [],
+      selectedStudent: "",
+      selectedSubject: EXAM_CONFIG.defaultSubject,
+      questions: [],
+      currentIndex: 0,
+      answers: {},
+      doubtful: {},
+      tabViolations: 0,
+      remainingSeconds: EXAM_CONFIG.durationMinutes * 60,
+      startTimeISO: null,
+      timerInterval: null,
+      isExamActive: false,
+      isSubmitting: false
+    };
+
+    /**
+     * =====================================================================
+     * 4. INISIALISASI & KOMUNIKASI SERVER (GOOGLE APPS SCRIPT)
+     * =====================================================================
+     */
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("login-total-soal").textContent = `${BANK_SOAL_MATEMATIKA_LANJUT.length} Butir`;
+      setupEventListeners();
+      fetchInitialData();
+      checkExistingSession();
+    });
+
+    async function fetchInitialData() {
+      showLoader("Memuat Data Peserta...", "Mengambil daftar siswa Kelas XI & mata pelajaran dari server");
+      updateConnectionBadge("loading", "Menghubungkan ke database...");
+
+      if (!GAS_URL || GAS_URL === "MASUKKAN_URL_WEB_APP_GAS_DI_SINI") {
+        appState.students = [...DAFTAR_SISWA_KELAS_XI];
+        appState.subjects = ["Matematika Tingkat Lanjut"];
+        renderSubjectOptions();
+        renderStudentDropdown("");
+        updateConnectionBadge("demo", `Mode Siap Pakai • ${appState.students.length} siswa Kelas XI`);
+        hideLoader();
+        return;
+      }
+
+      try {
+        const response = await fetch(`${GAS_URL}?action=getInitialData&t=${Date.now()}`, {
+          method: "GET"
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+
+        appState.students = Array.isArray(data.siswa) && data.siswa.length > 0
+          ? data.siswa
+          : Array.isArray(data.students) && data.students.length > 0
+          ? data.students
+          : [...DAFTAR_SISWA_KELAS_XI];
+
+        appState.subjects = ["Matematika Tingkat Lanjut"];
+        appState.submittedRecords = Array.isArray(data.sudahUjian)
+          ? data.sudahUjian
+          : Array.isArray(data.submitted)
+          ? data.submitted
+          : [];
+
+        renderSubjectOptions();
+        renderStudentDropdown("");
+        updateConnectionBadge("online", `Terhubung • ${appState.students.length} siswa terdaftar`);
+      } catch (error) {
+        console.warn("Gagal mengambil data dari GAS:", error);
+        appState.students = [...DAFTAR_SISWA_KELAS_XI];
+        appState.subjects = ["Matematika Tingkat Lanjut"];
+        renderSubjectOptions();
+        renderStudentDropdown("");
+        updateConnectionBadge("offline", "Gagal terhubung ke GAS (Mode Offline)");
+      } finally {
+        hideLoader();
+      }
+    }
+
+    function updateConnectionBadge(status, text) {
+      const dot = document.getElementById("status-dot");
+      const label = document.getElementById("status-text");
+      label.textContent = text;
+      dot.className = "w-2.5 h-2.5 rounded-full shrink-0 ";
+      if (status === "online" || status === "demo") {
+        dot.className += "bg-emerald-500";
+      } else if (status === "loading") {
+        dot.className += "bg-amber-400 animate-pulse";
+      } else {
+        dot.className += "bg-rose-500";
+      }
+    }
+
+    function renderSubjectOptions() {
+      const select = document.getElementById("subject-select");
+      select.innerHTML = "";
+      appState.subjects.forEach((subj) => {
+        const opt = document.createElement("option");
+        opt.value = subj;
+        opt.textContent = subj;
+        opt.selected = true;
+        select.appendChild(opt);
+      });
+      appState.selectedSubject = select.value;
+      updateSubjectQuestionCount();
+    }
+
+    function updateSubjectQuestionCount() {
+      const bank = getBankSoal();
+      document.getElementById("login-total-soal").textContent = `${bank.length} Butir`;
+    }
+
+    /**
+     * =====================================================================
+     * 5. PENCARIAN NAMA SISWA & VALIDASI LOGIN
+     * =====================================================================
+     */
+    function renderStudentDropdown(filterText) {
+      const list = document.getElementById("student-dropdown-list");
+      const query = filterText.trim().toLowerCase();
+      const filtered = appState.students.filter((name) =>
+        String(name).toLowerCase().includes(query)
+      );
+
+      list.innerHTML = "";
+      if (filtered.length === 0) {
+        const li = document.createElement("li");
+        li.className = "px-4 py-3 text-slate-400 text-xs text-center";
+        li.textContent = "Nama siswa tidak ditemukan.";
+        list.appendChild(li);
+        return;
+      }
+
+      filtered.forEach((name) => {
+        const li = document.createElement("li");
+        li.className =
+          "px-4 py-2.5 hover:bg-brand-50 cursor-pointer flex items-center justify-between transition text-slate-700 font-medium";
+        li.innerHTML = `<span>${escapeHTML(name)}</span>`;
+        li.addEventListener("click", () => {
+          selectStudentName(name);
+        });
+        list.appendChild(li);
+      });
+    }
+
+    function selectStudentName(name) {
+      appState.selectedStudent = name;
+      const input = document.getElementById("student-search-input");
+      const clearBtn = document.getElementById("clear-student-btn");
+      const list = document.getElementById("student-dropdown-list");
+      input.value = name;
+      clearBtn.classList.remove("hidden");
+      list.classList.add("hidden");
+    }
+
+    function hasAlreadySubmitted(studentName, subjectName) {
+      const normStudent = studentName.trim().toLowerCase();
+      const normSubject = subjectName.trim().toLowerCase();
+
+      const localKey = `${EXAM_CONFIG.storagePrefix}done_${normStudent}_${normSubject}`;
+      if (localStorage.getItem(localKey) === "true") {
+        return true;
+      }
+
+      return appState.submittedRecords.some((rec) => {
+        const rName = String(rec.nama || rec.namaSiswa || rec.student || "").trim().toLowerCase();
+        const rSubj = String(rec.mapel || rec.mataPelajaran || rec.subject || "").trim().toLowerCase();
+        return rName === normStudent && rSubj === normSubject;
+      });
+    }
+
+    function handleStartExam() {
+      const inputVal = document.getElementById("student-search-input").value.trim();
+      const subjectVal = document.getElementById("subject-select").value;
+
+      const matchedStudent = appState.students.find(
+        (s) => String(s).trim().toLowerCase() === inputVal.toLowerCase()
+      );
+
+      if (!matchedStudent) {
+        showModal({
+          type: "warning",
+          title: "Nama Belum Dipilih",
+          message: "Silakan pilih nama lengkap Anda dari daftar peserta ujian Kelas XI yang tersedia.",
+          confirmText: "Mengerti"
+        });
+        return;
+      }
+
+      if (!subjectVal) {
+        showModal({
+          type: "warning",
+          title: "Mata Pelajaran Kosong",
+          message: "Silakan pilih mata pelajaran terlebih dahulu.",
+          confirmText: "Mengerti"
+        });
+        return;
+      }
+
+      if (hasAlreadySubmitted(matchedStudent, subjectVal)) {
+        showModal({
+          type: "danger",
+          title: "Ujian Sudah Dikerjakan",
+          message: `Peserta atas nama <strong>${escapeHTML(matchedStudent)}</strong> tercatat sudah mengumpulkan ujian untuk mata pelajaran <strong>${escapeHTML(subjectVal)}</strong>. Anda tidak dapat mengerjakan ulang.`,
+          confirmText: "Tutup"
+        });
+        return;
+      }
+
+      appState.selectedStudent = matchedStudent;
+      appState.selectedSubject = subjectVal;
+
+      const sessionKey = getSessionStorageKey(matchedStudent, subjectVal);
+      const savedRaw = localStorage.getItem(sessionKey);
+
+      if (savedRaw) {
+        try {
+          const saved = JSON.parse(savedRaw);
+          appState.questions = saved.questions;
+          appState.answers = saved.answers || {};
+          appState.doubtful = saved.doubtful || {};
+          appState.tabViolations = saved.tabViolations || 0;
+          appState.remainingSeconds = typeof saved.remainingSeconds === "number"
+            ? saved.remainingSeconds
+            : EXAM_CONFIG.durationMinutes * 60;
+          appState.startTimeISO = saved.startTimeISO || new Date().toISOString();
+          appState.currentIndex = saved.currentIndex || 0;
+        } catch (e) {
+          initFreshExamSession();
+        }
+      } else {
+        initFreshExamSession();
+      }
+
+      launchExamUI();
+    }
+
+    function initFreshExamSession() {
+      const activeBank = getBankSoal();
+      const clonedQuestions = JSON.parse(JSON.stringify(activeBank)).map((q) => {
+        if (q.type === "pg" && Array.isArray(q.options)) {
+          q.options = shuffleArray(q.options);
+        }
+        return q;
+      });
+      appState.questions = shuffleArray(clonedQuestions);
+      appState.answers = {};
+      appState.doubtful = {};
+      appState.tabViolations = 0;
+      appState.remainingSeconds = EXAM_CONFIG.durationMinutes * 60;
+      appState.startTimeISO = new Date().toISOString();
+      appState.currentIndex = 0;
+      saveSessionProgress();
+    }
+
+    function checkExistingSession() {
+      const activeKey = localStorage.getItem(`${EXAM_CONFIG.storagePrefix}active_session`);
+      if (!activeKey) return;
+      const savedRaw = localStorage.getItem(activeKey);
+      if (!savedRaw) return;
+
+      try {
+        const saved = JSON.parse(savedRaw);
+        if (saved && saved.selectedStudent && saved.selectedSubject && !hasAlreadySubmitted(saved.selectedStudent, saved.selectedSubject)) {
+          appState.selectedStudent = saved.selectedStudent;
+          appState.selectedSubject = saved.selectedSubject;
+          appState.questions = saved.questions;
+          appState.answers = saved.answers || {};
+          appState.doubtful = saved.doubtful || {};
+          appState.tabViolations = saved.tabViolations || 0;
+          appState.remainingSeconds = saved.remainingSeconds;
+          appState.startTimeISO = saved.startTimeISO;
+          appState.currentIndex = saved.currentIndex || 0;
+          launchExamUI();
+        }
+      } catch (err) {
+        console.error("Gagal memulihkan sesi:", err);
+      }
+    }
+
+    /**
+     * =====================================================================
+     * 6. ANTARMUKA UJIAN, RENDER SOAL, MATHJAX & NAVIGASI
+     * =====================================================================
+     */
+    function launchExamUI() {
+      appState.isExamActive = true;
+      document.getElementById("view-login").classList.add("hidden");
+      document.getElementById("view-receipt").classList.add("hidden");
+      document.getElementById("view-exam").classList.remove("hidden");
+
+      document.getElementById("exam-header-subject").textContent = `${appState.selectedSubject} (Kelas XI)`;
+      document.getElementById("exam-header-student").textContent = appState.selectedStudent;
+      document.getElementById("q-total-number").textContent = appState.questions.length;
+
+      updateViolationBadge();
+      renderNavigationGrid();
+      renderCurrentQuestion();
+      startCountdownTimer();
+    }
+
+    function renderCurrentQuestion() {
+      const q = appState.questions[appState.currentIndex];
+      if (!q) return;
+
+      document.getElementById("q-current-number").textContent = appState.currentIndex + 1;
+      document.getElementById("q-type-badge").textContent = getQuestionTypeLabel(q.type);
+
+      const stemEl = document.getElementById("q-stem");
+      stemEl.innerHTML = q.question;
+
+      const chkRagu = document.getElementById("chk-ragu");
+      chkRagu.checked = Boolean(appState.doubtful[q.id]);
+
+      document.getElementById("btn-prev-q").disabled = appState.currentIndex === 0;
+      const nextBtn = document.getElementById("btn-next-q");
+      if (appState.currentIndex === appState.questions.length - 1) {
+        nextBtn.innerHTML = `<span>Selesai & Tinjau</span>`;
+      } else {
+        nextBtn.innerHTML = `<span>Selanjutnya</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>`;
+      }
+
+      const area = document.getElementById("q-answer-area");
+      area.innerHTML = "";
+
+      if (q.type === "pg") {
+        renderSingleChoice(q, area);
+      } else if (q.type === "pgk") {
+        renderMultipleChoice(q, area);
+      } else if (q.type === "bs") {
+        renderTrueFalse(q, area);
+      } else if (q.type === "jodoh") {
+        renderMatching(q, area);
+      } else if (q.type === "isian") {
+        renderShortAnswer(q, area);
+      } else if (q.type === "esai") {
+        renderEssay(q, area);
+      }
+
+      renderNavigationGrid();
+
+      // Render ulang rumus matematika menggunakan MathJax pada area soal & opsi jawaban
+      renderMathJax([stemEl, area]);
+    }
+
+    function getQuestionTypeLabel(type) {
+      const map = {
+        pg: "Pilihan Ganda",
+        pgk: "Pilihan Ganda Kompleks",
+        bs: "Benar / Salah",
+        jodoh: "Menjodohkan",
+        isian: "Isian Singkat",
+        esai: "Uraian / Esai"
+      };
+      return map[type] || "Soal Ujian";
+    }
+
+    function renderSingleChoice(q, container) {
+      const currentAns = appState.answers[q.id] || "";
+      const displayLetters = ["A", "B", "C", "D", "E"];
+      q.options.forEach((opt, idx) => {
+        const isSelected = currentAns === opt.key;
+        const visualLetter = displayLetters[idx] || opt.key;
+        const label = document.createElement("label");
+        label.className = `flex items-start gap-3.5 p-4 rounded-2xl border-2 cursor-pointer transition ${
+          isSelected
+            ? "border-brand-600 bg-brand-50/70 shadow-sm"
+            : "border-slate-200 hover:border-slate-300 bg-white"
+        }`;
+        label.innerHTML = `
+          <input type="radio" name="q_${q.id}" value="${opt.key}" ${isSelected ? "checked" : ""} class="sr-only" />
+          <span class="w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 transition ${
+            isSelected ? "bg-brand-600 text-white" : "bg-slate-100 text-slate-700"
+          }">${visualLetter}</span>
+          <span class="text-sm sm:text-base text-slate-800 pt-1 leading-snug">${opt.text}</span>
+        `;
+        label.addEventListener("click", () => {
+          appState.answers[q.id] = opt.key;
+          saveSessionProgress();
+          renderCurrentQuestion();
+        });
+        container.appendChild(label);
+      });
+    }
+
+    function renderMultipleChoice(q, container) {
+      const currentAns = Array.isArray(appState.answers[q.id]) ? appState.answers[q.id] : [];
+      q.options.forEach((opt) => {
+        const isChecked = currentAns.includes(opt.key);
+        const label = document.createElement("label");
+        label.className = `flex items-start gap-3.5 p-4 rounded-2xl border-2 cursor-pointer transition ${
+          isChecked
+            ? "border-brand-600 bg-brand-50/70 shadow-sm"
+            : "border-slate-200 hover:border-slate-300 bg-white"
+        }`;
+        label.innerHTML = `
+          <input type="checkbox" value="${opt.key}" ${isChecked ? "checked" : ""} class="mt-1 w-5 h-5 rounded text-brand-600 border-slate-300 focus:ring-brand-500 shrink-0" />
+          <div class="flex-1 text-sm sm:text-base text-slate-800 leading-snug">
+            <span class="font-bold text-brand-700 mr-1.5">${opt.key}.</span> ${opt.text}
+          </div>
+        `;
+        const checkbox = label.querySelector("input");
+        checkbox.addEventListener("change", () => {
+          let updated = Array.isArray(appState.answers[q.id]) ? [...appState.answers[q.id]] : [];
+          if (checkbox.checked) {
+            if (!updated.includes(opt.key)) updated.push(opt.key);
+          } else {
+            updated = updated.filter((k) => k !== opt.key);
+          }
+          updated.sort();
+          if (updated.length > 0) {
+            appState.answers[q.id] = updated;
+          } else {
+            delete appState.answers[q.id];
+          }
+          saveSessionProgress();
+          renderCurrentQuestion();
+        });
+        container.appendChild(label);
+      });
+    }
+
+    function renderTrueFalse(q, container) {
+      const currentAns = Array.isArray(appState.answers[q.id])
+        ? appState.answers[q.id]
+        : new Array(q.statements.length).fill("");
+
+      const tableWrapper = document.createElement("div");
+      tableWrapper.className = "overflow-x-auto rounded-2xl border border-slate-200";
+      tableWrapper.innerHTML = `
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+              <th class="p-3.5 font-bold">Pernyataan</th>
+              <th class="p-3.5 font-bold text-center w-24">Benar</th>
+              <th class="p-3.5 font-bold text-center w-24">Salah</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 bg-white"></tbody>
+        </table>
+      `;
+
+      const tbody = tableWrapper.querySelector("tbody");
+      q.statements.forEach((stmt, idx) => {
+        const val = currentAns[idx] || "";
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-slate-50/80";
+        tr.innerHTML = `
+          <td class="p-3.5 text-slate-800 leading-relaxed">${stmt}</td>
+          <td class="p-3.5 text-center">
+            <input type="radio" name="bs_${q.id}_${idx}" value="B" ${val === "B" ? "checked" : ""} class="w-5 h-5 text-brand-600 focus:ring-brand-500 cursor-pointer" />
+          </td>
+          <td class="p-3.5 text-center">
+            <input type="radio" name="bs_${q.id}_${idx}" value="S" ${val === "S" ? "checked" : ""} class="w-5 h-5 text-rose-600 focus:ring-rose-500 cursor-pointer" />
+          </td>
+        `;
+
+        tr.querySelectorAll("input[type='radio']").forEach((radio) => {
+          radio.addEventListener("change", (e) => {
+            const updated = Array.isArray(appState.answers[q.id])
+              ? [...appState.answers[q.id]]
+              : new Array(q.statements.length).fill("");
+            updated[idx] = e.target.value;
+            appState.answers[q.id] = updated;
+            saveSessionProgress();
+            renderNavigationGrid();
+          });
+        });
+        tbody.appendChild(tr);
+      });
+
+      container.appendChild(tableWrapper);
+    }
+
+    function renderMatching(q, container) {
+      const currentAns = typeof appState.answers[q.id] === "object" && appState.answers[q.id] !== null
+        ? appState.answers[q.id]
+        : {};
+      const rightOptions = q.pairs.map((p) => p.right).sort();
+
+      q.pairs.forEach((pair, idx) => {
+        const row = document.createElement("div");
+        row.className = "p-4 rounded-2xl border border-slate-200 bg-slate-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+        row.innerHTML = `
+          <div class="font-semibold text-sm text-slate-800 sm:w-1/2">
+            <span class="inline-block px-2 py-0.5 rounded bg-brand-100 text-brand-800 text-xs font-bold mr-2">${idx + 1}</span>
+            ${pair.left}
+          </div>
+          <div class="sm:w-1/2">
+            <select class="w-full p-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-800 focus:ring-2 focus:ring-brand-500 focus:border-brand-500">
+              <option value="">-- Pilih Pasangan --</option>
+              ${rightOptions
+                .map(
+                  (optText) =>
+                    `<option value="${escapeHTML(optText)}" ${
+                      currentAns[idx] === optText ? "selected" : ""
+                    }>${escapeHTML(optText)}</option>`
+                )
+                .join("")}
+            </select>
+          </div>
+        `;
+
+        const select = row.querySelector("select");
+        select.addEventListener("change", (e) => {
+          const updated = { ...(appState.answers[q.id] || {}) };
+          if (e.target.value) {
+            updated[idx] = e.target.value;
+          } else {
+            delete updated[idx];
+          }
+          if (Object.keys(updated).length > 0) {
+            appState.answers[q.id] = updated;
+          } else {
+            delete appState.answers[q.id];
+          }
+          saveSessionProgress();
+          renderNavigationGrid();
+        });
+
+        container.appendChild(row);
+      });
+    }
+
+    function renderShortAnswer(q, container) {
+      const currentAns = typeof appState.answers[q.id] === "string" ? appState.answers[q.id] : "";
+      const wrapper = document.createElement("div");
+      wrapper.innerHTML = `
+        <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Jawaban Singkat Anda:</label>
+        <input
+          type="text"
+          value="${escapeHTML(currentAns)}"
+          placeholder="${escapeHTML(q.placeholder || "Ketik jawaban singkat di sini...")}"
+          class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 outline-none text-base font-medium text-slate-800 transition"
+        />
+      `;
+      const input = wrapper.querySelector("input");
+      input.addEventListener("input", (e) => {
+        const val = e.target.value;
+        if (val.trim().length > 0) {
+          appState.answers[q.id] = val;
+        } else {
+          delete appState.answers[q.id];
+        }
+        saveSessionProgress();
+        renderNavigationGrid();
+      });
+      container.appendChild(wrapper);
+    }
+
+    function renderEssay(q, container) {
+      const currentAns = typeof appState.answers[q.id] === "string" ? appState.answers[q.id] : "";
+      const wrapper = document.createElement("div");
+      wrapper.innerHTML = `
+        <label class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Jawaban Uraian / Esai:</label>
+        <textarea
+          rows="6"
+          placeholder="${escapeHTML(q.placeholder || "Tuliskan uraian jawaban Anda di sini...")}"
+          class="w-full p-4 rounded-2xl border-2 border-slate-300 focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 outline-none text-sm sm:text-base text-slate-800 leading-relaxed transition"
+        >${escapeHTML(currentAns)}</textarea>
+      `;
+      const textarea = wrapper.querySelector("textarea");
+      textarea.addEventListener("input", (e) => {
+        const val = e.target.value;
+        if (val.trim().length > 0) {
+          appState.answers[q.id] = val;
+        } else {
+          delete appState.answers[q.id];
+        }
+        saveSessionProgress();
+        renderNavigationGrid();
+      });
+      container.appendChild(wrapper);
+    }
+
+    function isQuestionAnswered(q) {
+      const ans = appState.answers[q.id];
+      if (ans === undefined || ans === null) return false;
+
+      if (q.type === "pg" || q.type === "isian" || q.type === "esai") {
+        return String(ans).trim().length > 0;
+      }
+      if (q.type === "pgk") {
+        return Array.isArray(ans) && ans.length > 0;
+      }
+      if (q.type === "bs") {
+        return Array.isArray(ans) && ans.length === q.statements.length && ans.every((v) => v === "B" || v === "S");
+      }
+      if (q.type === "jodoh") {
+        return typeof ans === "object" && Object.keys(ans).length === q.pairs.length;
+      }
+      return false;
+    }
+
+    function renderNavigationGrid() {
+      const grid = document.getElementById("question-nav-grid");
+      grid.innerHTML = "";
+
+      let answeredCount = 0;
+      let doubtCount = 0;
+      let unansweredCount = 0;
+
+      appState.questions.forEach((q, idx) => {
+        const isCurrent = idx === appState.currentIndex;
+        const isDoubt = Boolean(appState.doubtful[q.id]);
+        const isAnswered = isQuestionAnswered(q);
+
+        if (isDoubt) {
+          doubtCount++;
+        } else if (isAnswered) {
+          answeredCount++;
+        } else {
+          unansweredCount++;
+        }
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = idx + 1;
+
+        let colorClass = "bg-slate-100 text-slate-700 hover:bg-slate-200 border-slate-200";
+        if (isDoubt) {
+          colorClass = "bg-amber-400 text-amber-950 hover:bg-amber-500 border-amber-500";
+        } else if (isAnswered) {
+          colorClass = "bg-emerald-500 text-white hover:bg-emerald-600 border-emerald-600";
+        }
+
+        const ringClass = isCurrent ? "ring-2 ring-offset-2 ring-slate-900 scale-105" : "";
+
+        btn.className = `h-10 rounded-xl font-bold text-sm border transition flex items-center justify-center ${colorClass} ${ringClass}`;
+        btn.addEventListener("click", () => {
+          appState.currentIndex = idx;
+          saveSessionProgress();
+          renderCurrentQuestion();
+          if (window.innerWidth < 1024) {
+            document.getElementById("nav-sidebar-panel").classList.add("hidden");
+          }
+        });
+
+        grid.appendChild(btn);
+      });
+
+      document.getElementById("summary-answered").textContent = answeredCount;
+      document.getElementById("summary-doubt").textContent = doubtCount;
+      document.getElementById("summary-unanswered").textContent = unansweredCount;
+    }
+
+    /**
+     * =====================================================================
+     * 7. TIMER HITUNG MUNDUR & ANTI-CURANG (VISIBILITY CHANGE)
+     * =====================================================================
+     */
+    function startCountdownTimer() {
+      if (appState.timerInterval) clearInterval(appState.timerInterval);
+      updateTimerDisplay();
+
+      appState.timerInterval = setInterval(() => {
+        if (!appState.isExamActive) return;
+
+        appState.remainingSeconds--;
+        saveSessionProgress();
+        updateTimerDisplay();
+
+        if (appState.remainingSeconds <= 0) {
+          clearInterval(appState.timerInterval);
+          appState.remainingSeconds = 0;
+          submitExamData(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(Math.max(0, appState.remainingSeconds) / 60);
+      const secs = Math.max(0, appState.remainingSeconds) % 60;
+      const formatted = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      const display = document.getElementById("timer-display");
+      const box = document.getElementById("timer-box");
+      display.textContent = formatted;
+
+      if (appState.remainingSeconds <= 300) {
+        box.classList.remove("bg-slate-900");
+        box.classList.add("bg-rose-600", "animate-pulse");
+      } else {
+        box.classList.add("bg-slate-900");
+        box.classList.remove("bg-rose-600", "animate-pulse");
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && appState.isExamActive && !appState.isSubmitting) {
+        appState.tabViolations++;
+        saveSessionProgress();
+        updateViolationBadge();
+
+        showModal({
+          type: "warning",
+          title: "Peringatan Aktivitas Layar",
+          message: `Anda terdeteksi meninggalkan halaman ujian (berpindah tab atau membuka aplikasi lain). Pelanggaran ke-<strong>${appState.tabViolations}</strong> telah dicatat oleh sistem dan akan dilaporkan ke pengawas ujian.`,
+          confirmText: "Saya Mengerti & Kembali Ujian"
+        });
+      }
+    });
+
+    function updateViolationBadge() {
+      const badge = document.getElementById("violation-badge");
+      const text = document.getElementById("violation-count-text");
+      if (appState.tabViolations > 0) {
+        badge.classList.remove("hidden");
+        badge.classList.add("flex");
+        text.textContent = `${appState.tabViolations}x Pindah Tab`;
+      } else {
+        badge.classList.add("hidden");
+      }
+    }
+
+    /**
+     * =====================================================================
+     * 8. PENILAIAN OTOMATIS SESUAI PEDOMAN PENSKORAN ASAS (SKALA 100)
+     * =====================================================================
+     * - PG (15 soal)          : Benar = 3, Salah = 0 (Total 45)
+     * - PGK (5 soal)          : Semua benar = 6; benar sebagian tanpa pilihan salah = 3;
+     *                           ada pilihan salah = 0 (Total 30)
+     * - Benar/Salah (5 soal)  : 3 pernyataan benar = 5; 2 benar = 3; <=1 benar = 0 (Total 25)
+     */
+    function calculateObjectiveScore() {
+      let totalScore = 0;
+      const detailedAnswers = [];
+
+      const sortedForReport = [...appState.questions].sort((a, b) => a.id.localeCompare(b.id));
+
+      sortedForReport.forEach((q) => {
+        const userAns = appState.answers[q.id] ?? null;
+        let isCorrect = false;
+        let itemScore = 0;
+
+        if (q.type === "pg") {
+          isCorrect = userAns === q.answer;
+          itemScore = isCorrect ? 3 : 0;
+          totalScore += itemScore;
+        } else if (q.type === "pgk") {
+          if (Array.isArray(userAns) && userAns.length > 0 && Array.isArray(q.answer)) {
+            const hasWrongOption = userAns.some((ans) => !q.answer.includes(ans));
+            const correctSelectedCount = userAns.filter((ans) => q.answer.includes(ans)).length;
+
+            if (hasWrongOption) {
+              itemScore = 0;
+              isCorrect = false;
+            } else if (correctSelectedCount === q.answer.length) {
+              itemScore = 6;
+              isCorrect = true;
+            } else if (correctSelectedCount > 0) {
+              itemScore = 3;
+              isCorrect = "Sebagian";
+            }
+          }
+          totalScore += itemScore;
+        } else if (q.type === "bs") {
+          if (Array.isArray(userAns) && Array.isArray(q.answer)) {
+            let correctSub = 0;
+            q.answer.forEach((k, idx) => {
+              if (userAns[idx] === k) correctSub++;
+            });
+
+            if (correctSub === 3) {
+              itemScore = 5;
+              isCorrect = true;
+            } else if (correctSub === 2) {
+              itemScore = 3;
+              isCorrect = "2/3 Benar";
+            } else {
+              itemScore = 0;
+              isCorrect = false;
+            }
+          }
+          totalScore += itemScore;
+        }
+
+        detailedAnswers.push({
+          id: q.id,
+          tipe: q.type,
+          jawabanSiswa: userAns,
+          skorButir: itemScore,
+          statusObjektif: isCorrect
+        });
+      });
+
+      return {
+        skorObjektif: totalScore,
+        detailJawaban: detailedAnswers
+      };
+    }
+
+    function confirmSubmitExam() {
+      const unanswered = appState.questions.filter((q) => !isQuestionAnswered(q)).length;
+      const doubt = Object.values(appState.doubtful).filter(Boolean).length;
+
+      let warningExtra = "";
+      if (unanswered > 0 || doubt > 0) {
+        warningExtra = `
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-1">
+            <p class="font-bold">Periksa kembali sebelum mengirim:</p>
+            <ul class="list-disc list-inside">
+              ${unanswered > 0 ? `<li>Masih ada <strong>${unanswered} soal</strong> yang belum dijawab.</li>` : ""}
+              ${doubt > 0 ? `<li>Masih ada <strong>${doubt} soal</strong> ditandai ragu-ragu.</li>` : ""}
+            </ul>
+          </div>
+        `;
+      }
+
+      showModal({
+        type: "confirm",
+        title: "Kumpulkan Ujian Sekarang?",
+        message: "Pastikan seluruh jawaban sudah Anda periksa dengan teliti. Setelah dikumpulkan, Anda tidak dapat mengubah jawaban kembali.",
+        extraHTML: warningExtra,
+        confirmText: "Ya, Kumpulkan Ujian",
+        cancelText: "Kembali Mengerjakan",
+        onConfirm: () => submitExamData(false)
+      });
+    }
+
+    async function submitExamData(isAutoTimeout = false) {
+      if (appState.isSubmitting) return;
+      appState.isSubmitting = true;
+      appState.isExamActive = false;
+      if (appState.timerInterval) clearInterval(appState.timerInterval);
+
+      showLoader(
+        isAutoTimeout ? "Waktu Habis! Mengumpulkan Otomatis..." : "Mengirim Jawaban Ujian...",
+        "Mohon tunggu, jangan menutup halaman ini"
+      );
+
+      const { skorObjektif, detailJawaban } = calculateObjectiveScore();
+      const elapsedSeconds = Math.max(1, EXAM_CONFIG.durationMinutes * 60 - appState.remainingSeconds);
+      const durasiMenit = Math.ceil(elapsedSeconds / 60);
+      const durasiFormatted = `${Math.floor(elapsedSeconds / 60)} menit ${elapsedSeconds % 60} detik (${durasiMenit} mnt)`;
+      const timestamp = new Date().toLocaleString("id-ID", { timeZone: "Asia/Makassar" });
+
+      const payload = {
+        timestamp: timestamp,
+        namaSiswa: appState.selectedStudent,
+        mataPelajaran: appState.selectedSubject,
+        skorObjektif: skorObjektif,
+        detailJawaban: JSON.stringify(detailJawaban),
+        jumlahPindahTab: appState.tabViolations,
+        durasiPengerjaan: durasiFormatted
+      };
+
+      try {
+        if (GAS_URL && GAS_URL !== "MASUKKAN_URL_WEB_APP_GAS_DI_SINI") {
+          await fetch(GAS_URL, {
+            method: "POST",
+            headers: {
+              "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify(payload)
+          });
+        } else {
+          await new Promise((resolve) => setTimeout(resolve, 900));
+        }
+
+        const normStudent = appState.selectedStudent.trim().toLowerCase();
+        const normSubject = appState.selectedSubject.trim().toLowerCase();
+        localStorage.setItem(`${EXAM_CONFIG.storagePrefix}done_${normStudent}_${normSubject}`, "true");
+        appState.submittedRecords.push({
+          nama: appState.selectedStudent,
+          mapel: appState.selectedSubject
+        });
+
+        const sessionKey = getSessionStorageKey(appState.selectedStudent, appState.selectedSubject);
+        localStorage.removeItem(sessionKey);
+        localStorage.removeItem(`${EXAM_CONFIG.storagePrefix}active_session`);
+
+        showReceiptScreen(timestamp, durasiFormatted);
+      } catch (error) {
+        console.error("Gagal mengirim jawaban:", error);
+        appState.isSubmitting = false;
+        appState.isExamActive = true;
+        startCountdownTimer();
+        showModal({
+          type: "danger",
+          title: "Gagal Mengirim Jawaban",
+          message: "Terjadi gangguan koneksi internet saat mengirim jawaban ke server. Silakan periksa koneksi Anda lalu klik 'Kumpulkan Ujian' kembali.",
+          confirmText: "Coba Lagi"
+        });
+      } finally {
+        hideLoader();
+      }
+    }
+
+    function showReceiptScreen(timestamp, durationText) {
+      document.getElementById("view-login").classList.add("hidden");
+      document.getElementById("view-exam").classList.add("hidden");
+      document.getElementById("view-receipt").classList.remove("hidden");
+
+      const randomCode = Math.floor(1000 + Math.random() * 9000);
+      document.getElementById("receipt-id").textContent = `#ASAS-MTL-${randomCode}`;
+      document.getElementById("receipt-student").textContent = appState.selectedStudent;
+      document.getElementById("receipt-subject").textContent = `${appState.selectedSubject} (Kelas XI)`;
+      document.getElementById("receipt-time").textContent = timestamp;
+      document.getElementById("receipt-duration").textContent = durationText;
+    }
+
+    function returnToLogin() {
+      appState.isSubmitting = false;
+      appState.selectedStudent = "";
+      document.getElementById("student-search-input").value = "";
+      document.getElementById("clear-student-btn").classList.add("hidden");
+      document.getElementById("view-receipt").classList.add("hidden");
+      document.getElementById("view-login").classList.remove("hidden");
+    }
+
+    /**
+     * =====================================================================
+     * 9. PENYIMPANAN LOKAL & EVENT LISTENERS
+     * =====================================================================
+     */
+    function getSessionStorageKey(student, subject) {
+      const s = student.trim().toLowerCase().replace(/\s+/g, "_");
+      const m = subject.trim().toLowerCase().replace(/\s+/g, "_");
+      return `${EXAM_CONFIG.storagePrefix}session_${s}_${m}`;
+    }
+
+    function saveSessionProgress() {
+      if (!appState.selectedStudent || !appState.selectedSubject) return;
+      const key = getSessionStorageKey(appState.selectedStudent, appState.selectedSubject);
+      const dataToSave = {
+        selectedStudent: appState.selectedStudent,
+        selectedSubject: appState.selectedSubject,
+        questions: appState.questions,
+        answers: appState.answers,
+        doubtful: appState.doubtful,
+        tabViolations: appState.tabViolations,
+        remainingSeconds: appState.remainingSeconds,
+        startTimeISO: appState.startTimeISO,
+        currentIndex: appState.currentIndex
+      };
+      localStorage.setItem(key, JSON.stringify(dataToSave));
+      localStorage.setItem(`${EXAM_CONFIG.storagePrefix}active_session`, key);
+    }
+
+    function setupEventListeners() {
+      const searchInput = document.getElementById("student-search-input");
+      const dropdownList = document.getElementById("student-dropdown-list");
+      const clearBtn = document.getElementById("clear-student-btn");
+
+      searchInput.addEventListener("focus", () => {
+        renderStudentDropdown(searchInput.value);
+        dropdownList.classList.remove("hidden");
+      });
+
+      searchInput.addEventListener("input", () => {
+        appState.selectedStudent = "";
+        clearBtn.classList.toggle("hidden", searchInput.value.length === 0);
+        renderStudentDropdown(searchInput.value);
+        dropdownList.classList.remove("hidden");
+      });
+
+      clearBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        appState.selectedStudent = "";
+        clearBtn.classList.add("hidden");
+        renderStudentDropdown("");
+        searchInput.focus();
+      });
+
+      document.addEventListener("click", (e) => {
+        const container = document.getElementById("student-dropdown-container");
+        if (container && !container.contains(e.target)) {
+          dropdownList.classList.add("hidden");
+        }
+      });
+
+      document.getElementById("btn-start-exam").addEventListener("click", handleStartExam);
+
+      document.getElementById("subject-select").addEventListener("change", (e) => {
+        appState.selectedSubject = e.target.value;
+        updateSubjectQuestionCount();
+      });
+
+      document.getElementById("btn-prev-q").addEventListener("click", () => {
+        if (appState.currentIndex > 0) {
+          appState.currentIndex--;
+          saveSessionProgress();
+          renderCurrentQuestion();
+        }
+      });
+
+      document.getElementById("btn-next-q").addEventListener("click", () => {
+        if (appState.currentIndex < appState.questions.length - 1) {
+          appState.currentIndex++;
+          saveSessionProgress();
+          renderCurrentQuestion();
+        } else {
+          confirmSubmitExam();
+        }
+      });
+
+      document.getElementById("chk-ragu").addEventListener("change", (e) => {
+        const q = appState.questions[appState.currentIndex];
+        if (!q) return;
+        if (e.target.checked) {
+          appState.doubtful[q.id] = true;
+        } else {
+          delete appState.doubtful[q.id];
+        }
+        saveSessionProgress();
+        renderNavigationGrid();
+      });
+
+      document.getElementById("btn-submit-exam").addEventListener("click", confirmSubmitExam);
+
+      const navPanel = document.getElementById("nav-sidebar-panel");
+      document.getElementById("btn-toggle-nav-mobile").addEventListener("click", () => {
+        navPanel.classList.toggle("hidden");
+        navPanel.classList.add("fixed", "inset-x-4", "bottom-4", "z-40", "shadow-2xl", "lg:static", "lg:shadow-sm");
+      });
+
+      document.getElementById("btn-close-nav-mobile").addEventListener("click", () => {
+        navPanel.classList.add("hidden");
+      });
+    }
+
+    /**
+     * =====================================================================
+     * 10. HELPER UI (MODAL DIALOG KUSTOM, LOADER, SHUFFLE, ESCAPE)
+     * =====================================================================
+     */
+    function showLoader(title, subtitle) {
+      document.getElementById("loader-title").textContent = title || "Memuat...";
+      document.getElementById("loader-subtitle").textContent = subtitle || "";
+      document.getElementById("global-loader").classList.remove("hidden");
+    }
+
+    function hideLoader() {
+      document.getElementById("global-loader").classList.add("hidden");
+    }
+
+    function showModal({ type = "warning", title, message, extraHTML = "", confirmText = "OK", cancelText = "", onConfirm = null }) {
+      const modal = document.getElementById("custom-modal");
+      const iconWrapper = document.getElementById("modal-icon-wrapper");
+      const titleEl = document.getElementById("modal-title");
+      const msgEl = document.getElementById("modal-message");
+      const extraEl = document.getElementById("modal-extra");
+      const actionsEl = document.getElementById("modal-actions");
+
+      titleEl.textContent = title;
+      msgEl.innerHTML = message;
+
+      if (extraHTML) {
+        extraEl.innerHTML = extraHTML;
+        extraEl.classList.remove("hidden");
+      } else {
+        extraEl.innerHTML = "";
+        extraEl.classList.add("hidden");
+      }
+
+      if (type === "danger") {
+        iconWrapper.className = "w-11 h-11 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0";
+        iconWrapper.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+      } else if (type === "confirm") {
+        iconWrapper.className = "w-11 h-11 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0";
+        iconWrapper.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+      } else {
+        iconWrapper.className = "w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0";
+        iconWrapper.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>`;
+      }
+
+      actionsEl.innerHTML = "";
+      if (cancelText) {
+        const cancelBtn = document.createElement("button");
+        cancelBtn.type = "button";
+        cancelBtn.className = "px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-sm transition";
+        cancelBtn.textContent = cancelText;
+        cancelBtn.addEventListener("click", () => modal.classList.add("hidden"));
+        actionsEl.appendChild(cancelBtn);
+      }
+
+      const confirmBtn = document.createElement("button");
+      confirmBtn.type = "button";
+      confirmBtn.className = `px-5 py-2.5 rounded-xl font-bold text-sm text-white transition ${
+        type === "danger"
+          ? "bg-rose-600 hover:bg-rose-700"
+          : "bg-brand-600 hover:bg-brand-700"
+      }`;
+      confirmBtn.textContent = confirmText;
+      confirmBtn.addEventListener("click", () => {
+        modal.classList.add("hidden");
+        if (typeof onConfirm === "function") onConfirm();
+      });
+      actionsEl.appendChild(confirmBtn);
+
+      modal.classList.remove("hidden");
+    }
+
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>
